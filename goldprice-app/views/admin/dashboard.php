@@ -57,6 +57,36 @@ use App\Services\EnquiryService;
         </form>
     </section>
 
+    <section id="trade-rate">
+        <h2>Colombo Jewellers' Trade Rate (shown beside the market value)</h2>
+        <p>Enter the per-pound (8 g) rates reported for today - e.g. from Ada Derana / Hiru News citing the
+        All Island Jewellery Merchants Association. Shown on the homepage with its source and date, and hidden
+        automatically when it is more than <?= \App\Services\TradeRate::MAX_AGE_DAYS ?> days old.
+        Only enter figures you have actually seen published.</p>
+        <?php $tradeStatus = $tradeStatus ?? ''; ?>
+        <?php if ($tradeStatus === 'saved'): ?>
+        <p class="badge badge-ok">Saved.</p>
+        <?php elseif ($tradeStatus !== ''): ?>
+        <p class="badge badge-warn"><?= View::e($tradeStatus) ?></p>
+        <?php endif; ?>
+        <?php $tr = $tradeRate ?? null; ?>
+        <?php if ($tr): ?>
+        <p>Current entry: 22K LKR <?= number_format($tr['rate_22k_8g'], 2) ?> / 24K LKR <?= number_format($tr['rate_24k_8g'], 2) ?> per pound,
+            for <?= View::e($tr['date']) ?>, source: <?= View::e($tr['source']) ?>.</p>
+        <?php endif; ?>
+        <?php if (\App\Core\Auth::isAdmin()): ?>
+        <form method="post" action="/admin/trade-rate" class="trade-form">
+            <?= Csrf::field() ?>
+            <label>22K per pound (LKR) <input name="rate_22k_8g" inputmode="decimal" required value="<?= $tr ? View::e((string) $tr['rate_22k_8g']) : '' ?>"></label>
+            <label>24K per pound (LKR) <input name="rate_24k_8g" inputmode="decimal" value="<?= $tr ? View::e((string) $tr['rate_24k_8g']) : '' ?>"></label>
+            <label>Rate date <input type="date" name="date" required value="<?= View::e(date('Y-m-d')) ?>"></label>
+            <label>Source <input name="source" maxlength="120" required placeholder="Ada Derana, citing the All Island Jewellery Merchants Association" value="<?= $tr ? View::e($tr['source']) : '' ?>"></label>
+            <label>Source link (https://, optional) <input name="source_url" type="url" value="<?= $tr ? View::e($tr['source_url']) : '' ?>"></label>
+            <button type="submit">Save trade rate</button>
+        </form>
+        <?php endif; ?>
+    </section>
+
     <section>
         <h2>Source Status</h2>
         <table class="price-table">

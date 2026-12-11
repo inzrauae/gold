@@ -46,11 +46,13 @@
             series = [];
         }
 
+        // One distinct hue per karat (CSS --series-*, stepped separately for the dark and light
+        // themes and validated for colour-blind separation). Fallbacks are the dark-theme values.
         var lines = [
-            { key: '24k', color: '#f3d67a', label: '24K', width: 1.5 },
-            { key: '22k', color: '#d4af37', label: '22K', width: 2.5 },
-            { key: '21k', color: '#b3922f', label: '21K', width: 1.5 },
-            { key: '18k', color: '#8a6d1a', label: '18K', width: 1.5 }
+            { key: '24k', cssVar: '--series-24k', fallback: '#338ced', label: '24K', width: 2 },
+            { key: '22k', cssVar: '--series-22k', fallback: '#d28e05', label: '22K', width: 2.5 },
+            { key: '21k', cssVar: '--series-21k', fallback: '#00a888', label: '21K', width: 2 },
+            { key: '18k', cssVar: '--series-18k', fallback: '#e76624', label: '18K', width: 2 }
         ];
 
         var ctx = canvas.getContext('2d');
@@ -88,7 +90,11 @@
                 return;
             }
 
-            var padding = { top: 34, right: 16, bottom: 28, left: 60 };
+            lines.forEach(function (line) { line.color = cssVar(line.cssVar, line.fallback); });
+            var ink = cssVar('--text', '#f5efe0');
+            var inkDim = cssVar('--text-faint', '#8c8072');
+            // Right padding leaves room for a direct label at the end of each line.
+            var padding = { top: 34, right: 44, bottom: 28, left: 60 };
             var plotW = cssWidth - padding.left - padding.right;
             var plotH = cssHeight - padding.top - padding.bottom;
 
@@ -116,7 +122,7 @@
 
             ctx.strokeStyle = cssVar('--chart-grid', 'rgba(212, 175, 55, 0.12)');
             ctx.lineWidth = 1;
-            ctx.fillStyle = '#857a6c';
+            ctx.fillStyle = inkDim;
             ctx.font = '11px system-ui, -apple-system, sans-serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
@@ -142,8 +148,10 @@
             geo = { x: x };
 
             var grad = ctx.createLinearGradient(0, padding.top, 0, padding.top + plotH);
-            grad.addColorStop(0, 'rgba(212, 175, 55, 0.22)');
-            grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            var areaHex = lines[1].color.replace('#', '');
+            var areaRgb = [0, 2, 4].map(function (o) { return parseInt(areaHex.substr(o, 2), 16); }).join(', ');
+            grad.addColorStop(0, 'rgba(' + areaRgb + ', 0.16)');
+            grad.addColorStop(1, 'rgba(' + areaRgb + ', 0)');
             ctx.beginPath();
             series.forEach(function (row, i) {
                 if (i === 0) ctx.moveTo(x(i), y(row['22k'])); else ctx.lineTo(x(i), y(row['22k']));
@@ -168,9 +176,35 @@
                 ctx.stroke();
             });
 
+            // Direct labels at each line's last point: text ink beside a coloured dot, nudged apart
+            // so they never overlap (identity is never carried by colour alone).
+            var ends = [];
+            lines.forEach(function (line) {
+                for (var i = series.length - 1; i >= 0; i--) {
+                    if (typeof series[i][line.key] === 'number') { ends.push({ line: line, y: y(series[i][line.key]) }); break; }
+                }
+            });
+            ends.sort(function (a, b) { return a.y - b.y; });
+            for (var e = 1; e < ends.length; e++) {
+                if (ends[e].y - ends[e - 1].y < 13) ends[e].y = ends[e - 1].y + 13;
+            }
+            ctx.font = '11px system-ui, -apple-system, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ends.forEach(function (end) {
+                var ex = cssWidth - padding.right + 6;
+                ctx.fillStyle = end.line.color;
+                ctx.beginPath();
+                ctx.arc(ex + 3, end.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = ink;
+                ctx.fillText(end.line.label, ex + 9, end.y);
+            });
+
             if (hoverIdx >= 0 && hoverIdx < series.length) {
                 var hx = x(hoverIdx), row = series[hoverIdx];
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+                ctx.strokeStyle = inkDim;
+                ctx.lineWidth = 1;
                 ctx.setLineDash([4, 4]);
                 ctx.beginPath();
                 ctx.moveTo(hx, padding.top);
@@ -180,9 +214,12 @@
                 lines.forEach(function (line) {
                     if (typeof row[line.key] !== 'number') return;
                     ctx.beginPath();
-                    ctx.arc(hx, y(row[line.key]), 3.5, 0, Math.PI * 2);
+                    ctx.arc(hx, y(row[line.key]), 4, 0, Math.PI * 2);
                     ctx.fillStyle = line.color;
                     ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = cssVar('--surface', '#161310');
+                    ctx.stroke();
                 });
                 var text = [String(row.date)].concat(lines.map(function (l) {
                     return l.label + '  ' + Math.round(row[l.key]).toLocaleString('en-LK');
@@ -190,12 +227,13 @@
                 ctx.font = '12px system-ui, -apple-system, sans-serif';
                 var bw = 0;
                 text.forEach(function (t) { bw = Math.max(bw, ctx.measureText(t).width); });
-                bw += 20;
+                bw += 34;
                 var bh = text.length * 17 + 10;
                 var bx = hx + 12 + bw > cssWidth - 4 ? hx - 12 - bw : hx + 12;
                 var by = padding.top + 4;
                 ctx.fillStyle = cssVar('--chart-tip', 'rgba(16, 13, 10, 0.94)');
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+                ctx.strokeStyle = cssVar('--border', '#2b2419');
+                ctx.lineWidth = 1;
                 ctx.beginPath();
                 if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8); else ctx.rect(bx, by, bw, bh);
                 ctx.fill();
@@ -203,8 +241,15 @@
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
                 text.forEach(function (t, i) {
-                    ctx.fillStyle = i === 0 ? cssVar('--text-dim', '#bfb3a0') : cssVar('--text', '#f5efe0');
-                    ctx.fillText(t, bx + 10, by + 14 + i * 17);
+                    var ty = by + 14 + i * 17;
+                    if (i > 0) {
+                        ctx.fillStyle = lines[i - 1].color;
+                        ctx.beginPath();
+                        ctx.arc(bx + 14, ty, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = i === 0 ? cssVar('--text-dim', '#bfb3a0') : ink;
+                    ctx.fillText(t, i === 0 ? bx + 10 : bx + 24, ty);
                 });
             }
 

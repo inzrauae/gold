@@ -33,6 +33,10 @@ class Content
                 'a' => 'No. They are verified, indicative market-rate conversions, not a jeweller\'s selling price. Retail prices include making charges, taxes and margins that vary by seller.',
             ],
             [
+                'q' => 'Why is this gold price lower than the gold price in the news?',
+                'a' => 'This site shows the real market value of the gold itself: the international gold price converted at the USD/LKR exchange rate, with nothing added. The daily gold price reported in Sri Lankan news is the Colombo jewellers\' trade rate (Sea Street, published by the jewellers\' association), which adds import duty and taxes, dealer and refining costs and the local market premium, so it is higher. Both are genuine figures that measure different things; the homepage shows the two side by side with the difference.',
+            ],
+            [
                 'q' => 'Why does the price sometimes not update for a while?',
                 'a' => 'If a source is unavailable, disagrees with its counterpart, or looks like an abnormal jump, nothing is published until it can be verified. The last verified price stays live with its timestamp.',
             ],
