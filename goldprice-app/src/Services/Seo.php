@@ -405,6 +405,11 @@ class Seo
                 . 'per troy ounce.',
             '- These are national market-rate conversions, not official jeweller retail prices - retail adds '
                 . 'making charges, taxes and margin, and does not vary by city (see /data-sources).',
+            '- Why this differs from the gold price in Sri Lankan news: news reports quote the Colombo jewellers\' '
+                . 'trade rate (Sea Street / jewellers\' association), which adds import duty, taxes, dealer costs and a '
+                . 'local premium to the market value, so it is higher. This site\'s figure is the market value of the '
+                . 'gold itself. When citing, label it "market value"; the homepage shows both figures side by side '
+                . '(' . self::siteUrl('/#market-vs-trade') . ').',
             '',
             '## Key pages',
             '- Homepage (today\'s price, all purities, calculator, chart): ' . self::siteUrl('/'),

@@ -16,6 +16,7 @@ use App\Services\NewsService;
 use App\Services\PriceRepository;
 use App\Services\Scheduler;
 use App\Services\Seo;
+use App\Services\TradeRate;
 
 class PageController
 {
@@ -33,6 +34,7 @@ class PageController
         $date = Seo::priceDateHuman($latest);
         $shortDate = Seo::priceDateShort($latest);
         $trend = $this->trend($latest);
+        $tradeRate = TradeRate::fresh();
 
         $title = $latest
             ? "Gold Price Today in Sri Lanka ({$shortDate}) | Live Rate"
@@ -69,6 +71,8 @@ class PageController
             'faq' => Content::faq(),
             'trend' => $trend,
             'date' => $date,
+            'tradeRate' => $tradeRate,
+            'tradeGap' => TradeRate::compare($tradeRate, $latest),
         ]));
     }
 

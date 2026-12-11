@@ -17,7 +17,9 @@ use App\Core\View;
 
     <h2>What makes the price trustworthy</h2>
     <ul>
-        <li>No price is ever typed in by hand, estimated, or copied from a jeweller's board.</li>
+        <li>Our market price is never typed in by hand, estimated, or copied from a jeweller's board. The only
+            figure entered by hand is the Colombo jewellers' trade rate shown beside it for comparison - always
+            labelled as such, with its source and date, and hidden once it is more than a few days old.</li>
         <li>Every figure is cross-checked against a second, independent source before publication; if the
             sources disagree beyond a small tolerance, nothing is published and the last verified price
             stays live with its timestamp instead.</li>

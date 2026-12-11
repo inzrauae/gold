@@ -117,6 +117,7 @@ $router->post('/admin/login', [new AdminController(), 'login']);
 $router->post('/admin/logout', [new AdminController(), 'logout']);
 $router->get('/admin', [new AdminController(), 'dashboard']);
 $router->post('/admin/update-now', [new AdminController(), 'updateNow']);
+$router->post('/admin/trade-rate', [new AdminController(), 'saveTradeRate']);
 $router->post('/admin/accept-change/{id}', function (Request $r, string $id) {
     (new AdminController())->acceptChange($r, $id);
 });

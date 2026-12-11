@@ -67,6 +67,63 @@ if ($latest) {
         Spot: US$<?= number_format((float) $latest['spot_usd_per_oz'], 2) ?> / troy oz ·
         USD/LKR <?= number_format((float) $latest['usd_lkr'], 2) ?>
     </p>
+
+    <?php
+    /** @var array|null $tradeRate */
+    /** @var array $tradeGap */
+    $tradeRate = $tradeRate ?? null;
+    $tradeGap = $tradeGap ?? [];
+    ?>
+    <div class="value-gap" id="market-vs-trade">
+        <h2>Real Gold Value vs the Gold Price in the News</h2>
+        <?php if (isset($tradeGap['22K'])): $g = $tradeGap['22K']; ?>
+        <p class="lede-2">
+            The prices above are the <strong>real market value of the gold itself</strong> - the international gold
+            price converted at today's USD/LKR rate, with nothing added. The gold price reported in Sri Lankan news is
+            the <strong>Colombo jewellers' trade rate</strong>, which on <?= date('j F Y', strtotime($tradeRate['date'])) ?> was
+            LKR <?= number_format($g['trade'], 0) ?> per pound for 22K - <strong><?= number_format(abs($g['percent']), 1) ?>%
+            (LKR <?= number_format(abs($g['diff']), 0) ?>) <?= $g['diff'] >= 0 ? 'above' : 'below' ?></strong> the market value of the same gold.
+        </p>
+        <div class="table-scroll">
+        <table class="price-table">
+            <thead><tr><th>Per pound (8 g)</th><th>Market value (LKR)</th><th>Trade rate (LKR)</th><th>Gap (LKR)</th></tr></thead>
+            <tbody>
+            <?php foreach ($tradeGap as $label => $row): ?>
+                <tr>
+                    <td><?= View::e($label) ?></td>
+                    <td><?= number_format($row['market'], 0) ?></td>
+                    <td><?= number_format($row['trade'], 0) ?></td>
+                    <td><?= $row['diff'] >= 0 ? '+' : '&minus;' ?><?= number_format(abs($row['diff']), 0) ?> (<?= $row['diff'] >= 0 ? '+' : '&minus;' ?><?= number_format(abs($row['percent']), 1) ?>%)</td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+        <p class="value-gap-source">
+            Trade rate for <?= date('j M Y', strtotime($tradeRate['date'])) ?> as reported by
+            <?php if ($tradeRate['source_url'] !== ''): ?>
+            <a href="<?= View::e($tradeRate['source_url']) ?>" target="_blank" rel="noopener"><?= View::e($tradeRate['source']) ?></a>.
+            <?php else: ?>
+            <?= View::e($tradeRate['source']) ?>.
+            <?php endif; ?>
+            Market value as of <?= date('j M Y, g:i A', strtotime($latest['created_at'])) ?>.
+        </p>
+        <?php else: ?>
+        <p class="lede-2">
+            The prices above are the <strong>real market value of the gold itself</strong> - the international gold
+            price converted at today's USD/LKR rate, with nothing added. The gold price reported in Sri Lankan news is
+            usually the <strong>Colombo jewellers' trade rate</strong> (Sea Street, published by the jewellers'
+            association), which is higher than the market value.
+        </p>
+        <?php endif; ?>
+        <p>
+            <strong>Why the trade rate is higher:</strong> it adds the cost of bringing gold into Sri Lanka - import
+            duty and taxes, dealer and refining costs, and the local market premium. Both figures are genuine; they
+            measure different things. Use the <strong>market value</strong> to know what your gold is really worth and
+            to check any quote, and expect a jeweller's price for new jewellery to start from the trade rate plus making
+            charges. <a href="/blog/live-gold-price-vs-jeweller-price-sri-lanka">Live gold price vs jeweller's price, explained &rarr;</a>
+        </p>
+    </div>
 <?php else: ?>
     <div class="no-data">
         <h1>Gold Price Today - Sri Lanka</h1>

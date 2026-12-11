@@ -1481,6 +1481,11 @@ input[type="submit"] {
 :root {
     --chart-grid: rgba(212, 175, 55, 0.12);
     --chart-tip: rgba(16, 13, 10, 0.94);
+    /* Chart series - one hue per karat, validated as a set (CVD + normal vision) on the dark surface #161310 */
+    --series-24k: #338ced;
+    --series-22k: #d28e05;
+    --series-21k: #00a888;
+    --series-18k: #e76624;
     --up: #5fbf82;
     --down: #e2685f;
 }
@@ -1669,6 +1674,11 @@ input[type="submit"] {
     --shadow-gold: 0 10px 28px rgba(184, 134, 11, 0.16);
     --chart-grid: rgba(120, 90, 20, 0.14);
     --chart-tip: rgba(255, 255, 255, 0.96);
+    /* Same four hues stepped for the light surface #ffffff; direct line labels provide the contrast relief */
+    --series-24k: #257de0;
+    --series-22k: #f2a600;
+    --series-21k: #00b894;
+    --series-18k: #f47230;
 }
 
 :root[data-theme="light"] body::before {
@@ -2872,3 +2882,19 @@ a.contact-card:focus-visible {
 .blog-related { margin-top: 28px; }
 .guide-links { columns: 2 280px; column-gap: 32px; }
 .guide-links li { break-inside: avoid; margin: 6px 0; }
+
+/* ---- Market value vs Colombo trade rate ------------------------------------------------- */
+.value-gap { margin: 28px 0 8px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border-gold); border-radius: var(--radius); }
+.value-gap h2 { margin-top: 0; font-size: 1.3rem; }
+.value-gap .lede-2 { font-size: 1.02rem; }
+.value-gap .price-table { margin: 12px 0 6px; }
+.value-gap p:last-child { margin-bottom: 0; color: var(--text-dim); }
+.trade-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; align-items: end; margin-top: 10px; }
+.trade-form label { display: flex; flex-direction: column; gap: 4px; font-size: .875rem; }
+.value-gap-source { color: var(--text-faint); font-size: .85rem; }
+@media (max-width: 600px) {
+    .value-gap { padding: 14px; }
+    .value-gap .price-table th, .value-gap .price-table td { padding: 8px 6px; font-size: .8rem; }
+    .value-gap .price-table td { white-space: nowrap; }
+    .value-gap .price-table th { white-space: normal; letter-spacing: 0; }
+}

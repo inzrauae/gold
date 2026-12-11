@@ -13,6 +13,7 @@ use App\Services\EnquiryService;
 use App\Services\PriceRepository;
 use App\Services\PriceUpdater;
 use App\Services\ProviderGateway;
+use App\Services\TradeRate;
 
 class AdminController
 {
@@ -85,6 +86,8 @@ class AdminController
             ],
             'recentLogLines' => Logger::tail(50),
             'enquiries' => EnquiryService::recent(25),
+            'tradeRate' => TradeRate::get(),
+            'tradeStatus' => (string) $request->query('trade', ''),
         ]));
     }
 
@@ -97,6 +100,25 @@ class AdminController
 
         (new PriceUpdater())->run();
         Response::redirect('/admin');
+    }
+
+    /** Save the reported Colombo jewellers' trade rate shown beside the market value on the homepage. */
+    public function saveTradeRate(Request $request): void
+    {
+        if (!Auth::isAdmin() || !Csrf::verify($request->input('_csrf'))) {
+            Response::redirect('/admin');
+            return;
+        }
+
+        $error = TradeRate::save([
+            'rate_22k_8g' => $request->input('rate_22k_8g'),
+            'rate_24k_8g' => $request->input('rate_24k_8g'),
+            'date' => $request->input('date'),
+            'source' => $request->input('source'),
+            'source_url' => $request->input('source_url'),
+        ], $this->repository->latest());
+
+        Response::redirect('/admin?trade=' . ($error === null ? 'saved' : rawurlencode($error)) . '#trade-rate');
     }
 
     public function acceptChange(Request $request, string $id): void
