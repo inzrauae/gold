@@ -64,6 +64,129 @@ class Content
     }
 
     /**
+     * Editorial copy unique to each karat page, so the four pages are genuinely different
+     * documents (use cases, hallmark, buying/pawning notes, FAQ), not the same template
+     * with a number swapped.
+     *
+     * @return array{name: string, purity: string, hallmark: string, intro: string, uses: array<int, string>, notes: array<int, string>, faq: array<int, array{q: string, a: string}>, guides: array<int, string>}
+     */
+    public static function karatInfo(int $k): array
+    {
+        $info = [
+            24 => [
+                'name' => '24 carat (pure gold)',
+                'purity' => '99.9%',
+                'hallmark' => '999',
+                'intro' => '24K gold is pure gold - about 99.9% gold with almost no other metal. It has the highest value per gram and a deep, rich yellow colour, but it is soft, so in Sri Lanka it is mostly bought as gold bars, biscuits and coins rather than jewellery.',
+                'uses' => [
+                    'Gold bars, biscuits and coins bought as savings or investment',
+                    'A reference price: every other karat is calculated as a fraction of the 24K rate',
+                    'Very occasionally, simple ceremonial or religious items',
+                ],
+                'notes' => [
+                    'Because 24K bars and coins carry little design work, the price you pay is usually close to the market value below plus a dealer premium - compare that premium between sellers.',
+                    'Check for the refiner\'s name, weight, purity (999 or 999.9) and serial number on any bar, and keep the certificate - it makes resale and pawning easier.',
+                    'The 24K price moves with both the international gold price and the USD/LKR exchange rate, so a weaker rupee raises it even on a day the world gold price is flat.',
+                ],
+                'faq' => [
+                    ['q' => 'What is the 24K gold price in Sri Lanka today?', 'a' => ''],
+                    ['q' => 'Why is 24K gold not used for most jewellery?', 'a' => 'Pure gold is soft and scratches or bends easily, so everyday jewellery in Sri Lanka is usually made in 22K or 18K, which are alloyed with other metals for strength.'],
+                    ['q' => 'Is the gold biscuit price the same as the 24K price?', 'a' => 'A gold biscuit or bar is usually 24K, so its metal value is its weight multiplied by the 24K price per gram. Sellers add a premium on top for minting, transport and margin.'],
+                ],
+                'guides' => ['gold-biscuits-bars-coins-sri-lanka-investment', '22k-vs-24k-vs-18k-gold-sri-lanka', 'how-gold-price-in-sri-lanka-is-calculated'],
+            ],
+            22 => [
+                'name' => '22 carat',
+                'purity' => '91.67%',
+                'hallmark' => '916',
+                'intro' => '22K gold is 22 parts gold out of 24 - about 91.7% pure. It is the standard karat for Sri Lankan jewellery, including wedding sets, thali chains, bangles and necklaces, and it is the karat banks and pawn centres value most often, which makes the 22K price the most-watched gold figure in the country.',
+                'uses' => [
+                    'Wedding jewellery, thali chains, necklaces and bangles',
+                    'Gold that may later be pawned - 22K is the karat lenders are most familiar with',
+                    'Gifts counted in pounds (8 grams), such as for a newborn or a bride',
+                ],
+                'notes' => [
+                    'Look for the "916" hallmark - it means 22K (91.6% gold).',
+                    'A jeweller\'s price adds making charges (wastage), any stone value, taxes and margin to the gold value shown here. Ask for the net gold weight and making charge as separate lines on the bill.',
+                    'Pawn advances are a portion of the 22K value per 8 grams, after stones and fillings are deducted from the weight.',
+                ],
+                'faq' => [
+                    ['q' => 'What is the 22K gold price in Sri Lanka today?', 'a' => ''],
+                    ['q' => 'What is the 22K gold price for 8 grams (one pound) today?', 'a' => ''],
+                    ['q' => 'What does the 916 mark on gold mean?', 'a' => '916 means the item is 91.6% gold, which is 22 carat. It is the most common hallmark on Sri Lankan jewellery.'],
+                ],
+                'guides' => ['22k-vs-24k-vs-18k-gold-sri-lanka', 'gold-pound-price-sri-lanka-8-gram-guide', 'gold-pawning-sri-lanka-guide'],
+            ],
+            21 => [
+                'name' => '21 carat',
+                'purity' => '87.5%',
+                'hallmark' => '875',
+                'intro' => '21K gold is 21 parts gold out of 24 - 87.5% pure. It is less common in Sri Lankan shops but is the everyday jewellery standard in many Gulf countries, so a lot of 21K gold reaches Sri Lanka through workers and families returning from the Middle East.',
+                'uses' => [
+                    'Jewellery bought in the Gulf and brought home to Sri Lanka',
+                    'Pieces that need to be slightly harder than 22K while staying a rich yellow',
+                ],
+                'notes' => [
+                    'When you sell or pawn 21K gold, make sure it is valued at the 21K rate, not rounded into the 22K rate or down to 18K.',
+                    'Look for an "875" hallmark. Jewellery bought abroad may carry the hallmark of the country where it was made.',
+                    'Gold brought into Sri Lanka from abroad is subject to customs rules - check the current allowance before travelling.',
+                ],
+                'faq' => [
+                    ['q' => 'What is the 21K gold price in Sri Lanka today?', 'a' => ''],
+                    ['q' => 'Is 21K gold accepted for pawning in Sri Lanka?', 'a' => 'Many lenders accept it, valued at the 21K rate after testing. Policies differ, so ask the lender before you go.'],
+                ],
+                'guides' => ['22k-vs-24k-vs-18k-gold-sri-lanka', 'gold-pawning-sri-lanka-guide', 'live-gold-price-vs-jeweller-price-sri-lanka'],
+            ],
+            18 => [
+                'name' => '18 carat',
+                'purity' => '75%',
+                'hallmark' => '750',
+                'intro' => '18K gold is 18 parts gold out of 24 - 75% pure. The extra alloy makes it much harder and more scratch-resistant than 22K, so it is the usual choice for engagement rings and for jewellery set with diamonds or Sri Lankan sapphires, and it is the karat used for white and rose gold.',
+                'uses' => [
+                    'Engagement and wedding rings worn every day',
+                    'Diamond, sapphire and other gem-set jewellery - the harder metal holds stones securely',
+                    'White gold and rose gold designs',
+                ],
+                'notes' => [
+                    'Look for the "750" hallmark - it means 18K (75% gold).',
+                    'Making charges on designer 18K pieces are often higher than on plain 22K chains, so compare the gold value here with the total price.',
+                    'Because it holds less gold per gram, 18K is worth less when sold or pawned than the same weight of 22K, and some lenders value it more cautiously.',
+                ],
+                'faq' => [
+                    ['q' => 'What is the 18K gold price in Sri Lanka today?', 'a' => ''],
+                    ['q' => 'Is 18K gold real gold?', 'a' => 'Yes. 18K gold is 75% pure gold; the remaining 25% is other metals that make it harder and can change its colour to white or rose.'],
+                ],
+                'guides' => ['22k-vs-24k-vs-18k-gold-sri-lanka', '1-gram-gold-price-sri-lanka', 'live-gold-price-vs-jeweller-price-sri-lanka'],
+            ],
+        ];
+
+        return $info[$k];
+    }
+
+    /**
+     * Change in the given karat's per-gram price between a daily_history row and the latest price.
+     *
+     * @return array{percent: float, diff: float, from: float, date: string}|null
+     */
+    public static function changeSince(?array $latest, ?array $baseline, int $karat): ?array
+    {
+        if (!$latest || !$baseline) {
+            return null;
+        }
+        $now = (float) ($latest["price_{$karat}k_gram"] ?? 0);
+        $then = (float) ($baseline["price_{$karat}k_gram"] ?? 0);
+        if ($now <= 0 || $then <= 0) {
+            return null;
+        }
+        return [
+            'percent' => round(($now - $then) / $then * 100, 2),
+            'diff' => round($now - $then, 2),
+            'from' => $then,
+            'date' => (string) $baseline['date'],
+        ];
+    }
+
+    /**
      * A single, self-contained, quotable sentence comparing the latest verified price
      * to the previous day's close - drives the "gold price increase/decrease" content
      * and doubles as an AI-Overview-friendly direct answer.

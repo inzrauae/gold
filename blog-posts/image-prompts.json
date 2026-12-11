@@ -1,0 +1,68 @@
+{
+  "generator": "Built-in image_gen",
+  "style": "Wide 3:2 editorial photographs; charcoal black, warm gold and cream; no title text or logos.",
+  "images": [
+    {
+      "slug": "how-gold-price-in-sri-lanka-is-calculated",
+      "image": "/assets/images/blog/how-gold-price-in-sri-lanka-is-calculated.webp",
+      "alt": "Gold jewellery, a calculator and a precision scale on a dark desk",
+      "prompt": "An overhead still life of a simple dark calculator, a compact precision weighing scale and a small gold bar beside a fine Sri Lankan-style gold chain. The composition suggests calculating gold value. Calculator screen blank, no banknotes, no readable numbers."
+    },
+    {
+      "slug": "22k-vs-24k-vs-18k-gold-sri-lanka",
+      "image": "/assets/images/blog/22k-vs-24k-vs-18k-gold-sri-lanka.webp",
+      "alt": "Three different gold jewellery pieces arranged for a purity comparison",
+      "prompt": "A refined product photograph of three distinct gold objects arranged in a neat row: an ornate rich yellow gold bangle, a deep yellow polished gold ingot, and a subtly warmer rose-yellow gold ring. Each resting on its own dark matte pedestal at equal height, visually comparing jewellery and pure bullion. No stamps or karat labels."
+    },
+    {
+      "slug": "gold-pound-price-sri-lanka-8-gram-guide",
+      "image": "/assets/images/blog/gold-pound-price-sri-lanka-8-gram-guide.webp",
+      "alt": "A gold chain on a jeweller's precision scale",
+      "prompt": "Close-up of a delicate yellow gold chain coiled neatly in the weighing tray of a professional jeweller's precision scale, a small empty velvet jewellery tray beside it. Screen angled away so no numbers visible. The focus is weighing a small jewellery piece rather than large bullion."
+    },
+    {
+      "slug": "why-gold-prices-increase-in-sri-lanka",
+      "image": "/assets/images/blog/why-gold-prices-increase-in-sri-lanka.webp",
+      "alt": "Gold bars on stepped dark platforms suggesting changing prices",
+      "prompt": "Three small realistic gold bullion bars on stepped matte black plinths rising from left to right, with a softly illuminated abstract gold line meandering up and down in the far background. Editorial conceptual photograph about factors affecting prices, not a projection or promise. No numerical chart, no currency notes, no text."
+    },
+    {
+      "slug": "how-to-read-gold-price-chart-sri-lanka",
+      "image": "/assets/images/blog/how-to-read-gold-price-chart-sri-lanka.webp",
+      "alt": "Gold jewellery beside a screen showing an illustrative price chart",
+      "prompt": "Angled close-up of a slim desktop monitor on a dark workspace showing one simple clean illustrative gold line chart that fluctuates naturally up and down on a charcoal grid, no numbers no labels no trading interface. A small gold bar and magnifying glass in the foreground. Thoughtful educational mood, not flashy trading imagery."
+    },
+    {
+      "slug": "gold-pawning-sri-lanka-guide",
+      "image": "/assets/images/blog/gold-pawning-sri-lanka-guide.webp",
+      "alt": "A gold bangle and chain being weighed at a jewellery appraisal counter",
+      "prompt": "Respectful realistic close-up at a clean unbranded Sri Lankan jewellery appraisal counter: one professional hand with medium brown skin in a white cotton glove carefully examining a gold bangle over a black velvet tray, a fine gold chain and compact electronic weighing scale nearby. Calm trustworthy informative editorial photography, no cash, no documents with text, no distressed people."
+    },
+    {
+      "slug": "live-gold-price-vs-jeweller-price-sri-lanka",
+      "image": "/assets/images/blog/live-gold-price-vs-jeweller-price-sri-lanka.webp",
+      "alt": "A gold bar and handcrafted bangle illustrating bullion and jewellery pricing",
+      "prompt": "Elegant side-by-side still life comparing a plain polished gold bar on the left and an intricately handcrafted Sri Lankan-style yellow gold bangle on the right, jeweller's tools subtly visible in the background on the right. Two balanced dark stone display blocks, editorial product photography conveying raw metal versus craftsmanship. No price tags or numbers."
+    },
+    {
+      "slug": "gold-price-today-colombo",
+      "image": "/assets/images/blog/gold-price-today-colombo.webp",
+      "alt": "Gold jewellery with a softly focused Colombo skyline in the background",
+      "prompt": "Cinematic editorial still life of a pair of ornate Sri Lankan gold bangles and a fine gold chain on a charcoal velvet jewellery display in the foreground. Through a softly blurred window beyond them, a plausible Colombo waterfront skyline and the distinctive Lotus Tower at dusk. Jewellery is the main subject, restrained city context, no labels, no logos, no signage."
+    },
+    {
+      "slug": "1-gram-gold-price-sri-lanka",
+      "image": "/assets/images/blog/1-gram-gold-price-sri-lanka.webp",
+      "alt": "A tiny gold piece beside tweezers on a precision scale",
+      "prompt": "Intimate macro editorial photograph of a tiny thin rectangular polished gold piece resting in the tray of a professional precision weighing scale, fine jeweller's tweezers beside it and a slim gold ring nearby for visual context. Emphasize a genuinely small gold purchase rather than an oversized bar. Scale display blank or out of view, no claimed weight printed, no labels."
+    },
+    {
+      "slug": "gold-biscuits-bars-coins-sri-lanka-investment",
+      "image": "/assets/images/blog/gold-biscuits-bars-coins-sri-lanka-investment.webp",
+      "alt": "Gold bars and plain gold coins arranged on a dark surface",
+      "prompt": "A premium realistic still life comparing three forms of investment gold: a small cast gold biscuit with softly rounded corners, one neatly machined rectangular gold bar, and two plain unbranded gold bullion coins leaning together. Resting on textured charcoal stone. Physically plausible yellow metal, subtle warm highlights, no currency symbols, no official mint designs, no readable purity stamps."
+    }
+  ],
+  "generation_prompt_template": "Use case: photorealistic-natural. Asset type: website blog cover image. Create one landscape 3:2 editorial photograph, 1536x1024 preferred, for an educational Sri Lankan gold-price website. Scene: {prompt} Style: premium understated financial editorial photography, near-black charcoal #08070a and warm gold #d4af37 palette matching a black-and-gold website, authentic material textures, realistic reflections and soft directional studio lighting, restrained composition with breathing space and central subject safe for thumbnail cropping. Every cover must have its own scene. No overlaid text, no headings, no watermarks, no invented brand logos, no readable financial numbers or claims. Not an advertisement.",
+  "delivery": "1536x1024 WebP, quality 85"
+}

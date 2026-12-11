@@ -1,0 +1,25 @@
+{
+  "mode": "Built-in image_gen",
+  "prompts": [
+    {
+      "asset": "pos-leaderboard.png",
+      "prompt": "Use case: ads-marketing. Finished raster website display advertisement. Format wide horizontal leaderboard 728:90 aspect ratio. Brand possystem.lk. Exact text: \"possystem.lk\", \"SMARTER SALES START HERE.\", \"POS solutions for your business\". emerald green, black and gold palette. Premium commercial 3D product photography of touchscreen POS terminal and receipt printer, studio lighting, crisp bold typography, polished clean composition designed for this particular ad format. For vertical format stack text and product vertically, break long domain across lines only if necessary; for horizontal use short text left product right. Generous safe margins. No other text or logos or prices. Output a single advertisement image, no surrounding mockup."
+    },
+    {
+      "asset": "attendance-skyscraper.png",
+      "prompt": "Use case: ads-marketing. Finished raster website display advertisement. Format tall vertical skyscraper 160:600 aspect ratio. Brand attendancesystem.lk. Exact text: \"attendancesystem.lk\", \"EVERY CHECK-IN COUNTS.\", \"Staff attendance made simpler\". navy blue and cyan palette. Premium commercial 3D product photography of biometric attendance terminal, studio lighting, crisp bold typography, polished clean composition designed for this particular ad format. For vertical format stack text and product vertically, break long domain across lines only if necessary; for horizontal use short text left product right. Generous safe margins. No other text or logos or prices. Output a single advertisement image, no surrounding mockup."
+    },
+    {
+      "asset": "sms-rectangle.png",
+      "prompt": "Use case: ads-marketing. Finished raster website display advertisement. Format medium rectangle 300:250 aspect ratio. Brand e-sms.lk. Exact text: \"e-sms.lk\", \"KEEP CUSTOMERS CONNECTED.\", \"Offers. Reminders. Alerts.\". violet and lavender palette. Premium commercial 3D product photography of realistic smartphone with floating message bubbles, studio lighting, crisp bold typography, polished clean composition designed for this particular ad format. For vertical format stack text and product vertically, break long domain across lines only if necessary; for horizontal use short text left product right. Generous safe margins. No other text or logos or prices. Output a single advertisement image, no surrounding mockup."
+    },
+    {
+      "asset": "seo-rectangle.png",
+      "prompt": "Use case: ads-marketing. Finished raster website display advertisement. Format medium rectangle 300:250 aspect ratio. Brand seoservice.lk. Exact text: \"seoservice.lk\", \"GET FOUND ONLINE.\", \"Request a free SEO audit\". burnt orange and cream palette. Premium commercial 3D product photography of sculptural magnifying glass and rising chart, studio lighting, crisp bold typography, polished clean composition designed for this particular ad format. For vertical format stack text and product vertically, break long domain across lines only if necessary; for horizontal use short text left product right. Generous safe margins. No other text or logos or prices. Output a single advertisement image, no surrounding mockup."
+    },
+    {
+      "asset": "pos-mobile.png",
+      "prompt": "Use case: ads-marketing. Finished raster website display advertisement. Format horizontal mobile banner 320:100 aspect ratio. Brand possystem.lk. Exact text: \"possystem.lk\", \"SELL SMARTER.\", \"Explore POS solutions\". emerald green and gold palette. Premium commercial 3D product photography of compact touchscreen POS terminal, studio lighting, crisp bold typography, polished clean composition designed for this particular ad format. For vertical format stack text and product vertically, break long domain across lines only if necessary; for horizontal use short text left product right. Generous safe margins. No other text or logos or prices. Output a single advertisement image, no surrounding mockup."
+    }
+  ]
+}

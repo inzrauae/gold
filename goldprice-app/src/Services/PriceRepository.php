@@ -89,6 +89,19 @@ class PriceRepository
         return $this->historyBetween($from, $to);
     }
 
+    /**
+     * Closing daily_history row on or before the given date - the baseline for
+     * "change over the last N days" figures (handles weekend/holiday gaps).
+     */
+    public function historyOnOrBefore(string $date): ?array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT * FROM daily_history WHERE date <= ? ORDER BY date DESC LIMIT 1'
+        );
+        $stmt->execute([$date]);
+        return $stmt->fetch() ?: null;
+    }
+
     /** Most recent daily_history row strictly before the given date (handles weekends/holiday gaps). */
     public function previousDayHistory(string $beforeDate): ?array
     {

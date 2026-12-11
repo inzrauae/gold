@@ -9,7 +9,7 @@ $email = $options['email'] ?? null;
 $role = $options['role'] ?? 'admin';
 
 if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    fwrite(STDERR, "Usage: php cli/create-admin.php --email=you@example.lk [--role=admin|viewer]\n");
+    fwrite(STDERR, "Usage: php cli/create-admin.php --email=info@goldpricetoday.lk [--role=admin|viewer]\n");
     exit(1);
 }
 

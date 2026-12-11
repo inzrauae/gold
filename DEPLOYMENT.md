@@ -14,7 +14,7 @@ the web files into `~/public_html` (backing up what was there first), creates `.
 database, fetches the first price and installs the cron job. Run the same command again to update.
 
 ```bash
-cd ~ && (git -C gold-src pull --ff-only 2>/dev/null || git clone -b main https://github.com/inzrauae/gold.git gold-src) && ADMIN_EMAIL=you@example.lk bash gold-src/deploy.sh
+cd ~ && (git -C gold-src pull --ff-only 2>/dev/null || git clone -b main https://github.com/inzrauae/gold.git gold-src) && ADMIN_EMAIL=info@goldpricetoday.lk bash gold-src/deploy.sh
 ```
 
 Then create your admin login with the command it prints, and fill in the `CONTACT_*` and API key
@@ -77,8 +77,8 @@ DB_USERNAME=USER_gold
 DB_PASSWORD=the-password-from-step-2
 GOLD_PRICE_SECONDARY_API_KEY=...        # MetalpriceAPI (step 5)
 EXCHANGE_RATE_API_KEY=...               # Open Exchange Rates (step 5)
-ADMIN_EMAIL=you@example.lk              # receives verification alerts
-MAIL_FROM=noreply@example.lk            # an address on your domain
+ADMIN_EMAIL=info@goldpricetoday.lk              # receives verification alerts
+MAIL_FROM=noreply@goldpricetoday.lk           # an address on your domain
 CRON_TOKEN=                             # only for the HTTP cron fallback (step 8)
 ```
 
@@ -113,7 +113,7 @@ cd ~/goldprice-app
 php -v                                   # must say 8.1 or newer; otherwise use the full path, e.g.
                                          # /opt/cpanel/ea-php82/root/usr/bin/php
 php cli/migrate.php                      # "Applied: 001_initial"
-php cli/create-admin.php --email=you@example.lk          # asks for a password (min 12 chars)
+php cli/create-admin.php --email=info@goldpricetoday.lk          # asks for a password (min 12 chars)
 php cli/check-sources.php                # all four sources should say OK
 php cli/update-prices.php                # "PUBLISHED: ..." = your first verified price
 ```
@@ -122,7 +122,7 @@ A read-only colleague account: `php cli/create-admin.php --email=colleague@examp
 
 **No Terminal/SSH?** Add each command once as a cron job set to run every minute, wait a minute, then
 delete it. For the admin account use:
-`cd /home/USER/goldprice-app && ADMIN_PASSWORD='a-long-password' /usr/local/bin/php cli/create-admin.php --email=you@example.lk`
+`cd /home/USER/goldprice-app && ADMIN_PASSWORD='a-long-password' /usr/local/bin/php cli/create-admin.php --email=info@goldpricetoday.lk`
 and delete that cron entry immediately afterwards (it contains the password), then change the
 password later by running the same command again with a new one.
 

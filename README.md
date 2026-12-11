@@ -77,7 +77,7 @@ cp goldprice-app/.env.example goldprice-app/.env
 # in .env: APP_URL=http://127.0.0.1:8000, FORCE_HTTPS=false, DB_CONNECTION=sqlite,
 #          DB_SQLITE_PATH=/absolute/path/goldprice-app/storage/database.sqlite
 php goldprice-app/cli/migrate.php
-php goldprice-app/cli/create-admin.php --email=you@example.lk
+php goldprice-app/cli/create-admin.php --email=info@goldpricetoday.lk
 php goldprice-app/cli/update-prices.php        # needs real API keys in .env
 php -S 127.0.0.1:8000 -t public_html public_html/router.php
 ```

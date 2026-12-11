@@ -2,7 +2,7 @@
 # One-shot cPanel deploy / update for Gold Price Today Sri Lanka.
 #
 # Run from cPanel Terminal (see README "Deploy on cPanel"):
-#   cd ~ && (git -C gold-src pull --ff-only 2>/dev/null || git clone -b main https://github.com/inzrauae/gold.git gold-src) && ADMIN_EMAIL=you@example.lk bash gold-src/deploy.sh
+#   cd ~ && (git -C gold-src pull --ff-only 2>/dev/null || git clone -b main https://github.com/inzrauae/gold.git gold-src) && ADMIN_EMAIL=info@goldpricetoday.lk bash gold-src/deploy.sh
 #
 # Safe to re-run for every update: .env, storage/ (database, logs, cache) and anything else
 # already in public_html (.well-known, cgi-bin, ...) are never deleted.

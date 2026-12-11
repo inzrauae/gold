@@ -44,7 +44,7 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
 <link rel="apple-touch-icon" href="/logo.png">
 <link rel="alternate" type="application/rss+xml" title="<?= View::e(Seo::siteName()) ?> RSS" href="<?= View::e(Seo::siteUrl('/rss/gold-price.xml')) ?>">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= View::e($ogType ?? "website") ?>">
 <meta property="og:site_name" content="<?= View::e(Seo::siteName()) ?>">
 <meta property="og:title" content="<?= View::e($title) ?>">
 <meta property="og:description" content="<?= View::e($description) ?>">
@@ -68,7 +68,7 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23d4af37%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <?php if ($lang === 'si'): ?>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap">
 <?php elseif ($lang === 'ta'): ?>
@@ -88,7 +88,7 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
             <a href="/gold-price-today-sri-lanka">Today</a>
             <a href="/gold-price-history">History</a>
             <a href="/gold-price-api">API</a>
-            <a href="/gold-price-widget">Widget</a>
+            <a href="/blog">Guides</a>
             <a href="/data-sources">Sources</a>
         </nav>
         <a class="nav-cta" href="/contact">Advertise</a>
@@ -100,9 +100,38 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
 </header>
-<main>
+<?php $showDisplayAds = strpos($_SERVER['REQUEST_URI'] ?? '', '/admin') !== 0; ?>
+<?php
+if ($showDisplayAds) {
+    // Leaderboard goes at an explicit <!--ad-slot--> marker, else after the page's direct-answer
+    // paragraph (.lede), never above the H1: keeps the answer above the fold for users, Google's
+    // page-layout signals and answer engines.
+    $leaderboard = View::render('partials/display-ad', ['slot' => 'leaderboard']);
+    $html = (string) ($content ?? '');
+    $at = false;
+    if (($slot = strpos($html, '<!--ad-slot-->')) !== false) {
+        $at = $slot;
+    } elseif (($lede = strpos($html, 'class="lede"')) !== false) {
+        $at = strpos($html, '</p>', $lede);
+        $at = $at === false ? false : $at + 4;
+    }
+    if ($at === false && ($sec = strpos($html, '</section>')) !== false) {
+        $at = $sec + 10;
+    }
+    $content = $at === false ? $html . $leaderboard : substr($html, 0, $at) . $leaderboard . substr($html, $at);
+}
+?>
+<main<?= $showDisplayAds ? ' class="page-with-ads"' : '' ?>>
+<div class="page-content">
 <?= $content ?? '' ?>
+</div>
+<?php if ($showDisplayAds): ?>
+<div class="ad-rail"><?= View::render('partials/display-ad', ['slot' => 'sidebar']) ?></div>
+<?php endif; ?>
 </main>
+<?php if ($showDisplayAds): ?>
+<?= View::render('partials/display-ad', ['slot' => 'footer']) ?>
+<?php endif; ?>
 <footer class="site-footer">
     <div class="wrap">
         <div class="footer-grid">
@@ -135,6 +164,7 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
                 <a href="/gold-price-history">Price history</a>
                 <a href="/#calculator">Gold calculator</a>
                 <a href="/data-sources">Data sources</a>
+                <a href="/blog">Gold buying guides</a>
             </div>
             <div class="footer-col">
                 <h3>Developers</h3>
@@ -161,7 +191,7 @@ $showAlternates = in_array($canonical, [Seo::siteUrl('/'), Seo::siteUrl('/si'), 
             <a href="/si" hreflang="si-LK" lang="si">සිංහල</a> ·
             <a href="/ta" hreflang="ta-LK" lang="ta">தமிழ்</a> ·
             <a href="/admin/login">Admin</a> ·
-            <a href="https://seoservice.lk" target="_blank" rel="noopener">SEO by seoservice.lk</a>
+            <a href="https://seoservice.lk" target="_blank" rel="nofollow noopener">SEO by seoservice.lk</a>
         </p>
     </div>
 </footer>

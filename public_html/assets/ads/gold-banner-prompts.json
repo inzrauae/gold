@@ -1,0 +1,13 @@
+{
+  "mode": "Built-in image_gen",
+  "prompts": [
+    {
+      "asset": "sms-gold-banner.png",
+      "prompt": "Use case ads-marketing. Create a finished horizontal website banner image at exactly 1536x512, 3:1 aspect ratio. Match a luxurious black and gold gold-price finance website: near-black #08070a background, dark warm surface #161310, fine muted gold #d4af37 border, cream #f7f1e3 text. Elegant restrained editorial design, no purple, orange or blue. Left 65%: clear large typography with generous margins. Exact text: \"e-sms.lk\" small brand at top; \"Keep customers connected.\" large sophisticated serif headline; \"Offers. Reminders. Alerts.\" small sans-serif subline; \"Explore business SMS\" gold button at bottom left. Right 30%: a refined gold smartphone with two small message envelopes, realistic premium studio lighting, subtle gold glow. Wide shallow banner composition, no extra text, no watermark. All copy readable at 600px width."
+    },
+    {
+      "asset": "seo-gold-banner.png",
+      "prompt": "Use case ads-marketing. Create a finished horizontal website banner image at exactly 1536x512, 3:1 aspect ratio. Match a luxurious black and gold gold-price finance website: near-black #08070a background, dark warm surface #161310, fine muted gold #d4af37 border, cream #f7f1e3 text. Elegant restrained editorial design, no purple, orange or blue. Left 65%: clear large typography with generous margins. Exact text: \"seoservice.lk\" small brand at top; \"Get found online.\" large sophisticated serif headline; \"Reach customers searching for your business.\" small sans-serif subline; \"Request a free SEO audit\" gold button at bottom left. Right 30%: a sculptural gold magnifying glass beside three rising bars, realistic premium studio lighting, subtle gold glow. Wide shallow banner composition, no extra text, no watermark. All copy readable at 600px width."
+    }
+  ]
+}

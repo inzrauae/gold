@@ -98,6 +98,8 @@ if ($latest) {
     ], $chart)) ?></script>
 </section>
 
+<?= View::render('partials/display-ad', ['slot' => 'inline']) ?>
+
 <section class="wrap calculator-section" id="calc">
     <h2>Gold Price Calculator</h2>
     <div class="calculator" id="calculator"
@@ -168,6 +170,19 @@ if ($latest) {
     <h2>Embed This Price</h2>
     <p>Add a live, self-updating gold price widget to your own site. <a href="/gold-price-widget">Get the embed code &rarr;</a></p>
 </section>
+
+<?php $homeGuides = array_slice(\App\Services\Blog::all(), 0, 6); ?>
+<?php if ($homeGuides): ?>
+<section class="wrap">
+    <h2>Gold Buying Guides</h2>
+    <ul class="guide-links">
+        <?php foreach ($homeGuides as $g): ?>
+        <li><a href="/blog/<?= View::e($g['slug']) ?>"><?= View::e($g['title']) ?></a></li>
+        <?php endforeach; ?>
+    </ul>
+    <p><a href="/blog">All gold guides &rarr;</a></p>
+</section>
+<?php endif; ?>
 
 <section class="wrap faq">
     <h2>Frequently Asked Questions</h2>

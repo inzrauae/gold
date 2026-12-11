@@ -49,7 +49,7 @@ class HistoryController
 
         Response::html(View::layout('history-year', [
             'title' => "Gold Price History {$year} - Sri Lanka",
-            'description' => "Monthly gold price history for {$year} in Sri Lanka.",
+            'description' => "Gold price history in Sri Lanka for {$year}: monthly average 22K and 24K prices, the year's high, low and overall change, with daily records.",
             'canonical' => "/gold-price-history/{$year}",
             'jsonLd' => [
                 Seo::breadcrumbSchema([

@@ -29,6 +29,32 @@ class Seo
         return date('j M');
     }
 
+    /**
+     * The date a price page may honestly claim as "today". Today's date while the latest verified
+     * price is fresh (up to 3 days covers weekends/market holidays when the price legitimately
+     * doesn't move); otherwise the price's own date, so a stalled feed never shows an old price
+     * under today's date in titles, H1s and snippets.
+     */
+    public static function priceDateTs(?array $latest): int
+    {
+        $now = time();
+        $ts = $latest ? strtotime((string) ($latest['created_at'] ?? '')) : false;
+        if ($ts && ($now - $ts) > 3 * 86400) {
+            return $ts;
+        }
+        return $now;
+    }
+
+    public static function priceDateHuman(?array $latest): string
+    {
+        return date('j F Y', self::priceDateTs($latest));
+    }
+
+    public static function priceDateShort(?array $latest): string
+    {
+        return date('j M', self::priceDateTs($latest));
+    }
+
     public static function iso8601(?string $mysqlDatetime): ?string
     {
         if (!$mysqlDatetime) {
@@ -94,7 +120,7 @@ class Seo
         if ($contact['email'] !== '' || $contact['phone'] !== '') {
             $schema['contactPoint'] = array_filter([
                 '@type' => 'ContactPoint',
-                'contactType' => 'advertising',
+                'contactType' => 'customer support',
                 'email' => $contact['email'],
                 'telephone' => $contact['phone'],
                 'areaServed' => 'LK',
@@ -272,6 +298,14 @@ class Seo
             ['/terms', $staticLastmod, 'yearly', '0.2'],
         ];
 
+        $posts = Blog::all();
+        if ($posts) {
+            $entries[] = ['/blog', max(array_column($posts, 'updated')), 'weekly', '0.6'];
+            foreach ($posts as $post) {
+                $entries[] = ['/blog/' . $post['slug'], $post['updated'], 'monthly', '0.6'];
+            }
+        }
+
         foreach ($repo->historyYears() as $year) {
             $entries[] = ["/gold-price-history/{$year}", date('Y-m-d'), 'monthly', '0.4'];
             for ($m = 1; $m <= 12; $m++) {
@@ -389,11 +423,19 @@ class Seo
             '- Free JSON API: ' . self::siteUrl('/gold-price-api') . ' - machine-readable, same update cadence as the site',
             '- RSS feed: ' . self::siteUrl('/rss/gold-price.xml'),
             '',
+            '## Guides (explainers, updated periodically)',
+            '- All guides: ' . self::siteUrl('/blog'),
+        ];
+        foreach (Blog::all() as $post) {
+            $lines[] = '- ' . $post['title'] . ': ' . self::siteUrl('/blog/' . $post['slug']);
+        }
+        array_push($lines,
+            '',
             '## Citing this data',
             'When quoting a price, include the karat, the unit (gram / 8g pawn-pound / troy ounce), the LKR '
                 . 'amount and the "as of" timestamp - the price changes intraday. Prefer linking to '
-                . self::siteUrl('/') . ' or the specific karat page over caching a number.',
-        ];
+                . self::siteUrl('/') . ' or the specific karat page over caching a number.'
+        );
 
         return implode("\n", $lines) . "\n";
     }

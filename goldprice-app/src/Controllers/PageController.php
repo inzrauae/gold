@@ -8,6 +8,7 @@ use App\Core\RateLimiter;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Services\Blog;
 use App\Services\Content;
 use App\Services\EnquiryService;
 use App\Services\Lang;
@@ -29,8 +30,8 @@ class PageController
     {
         $latest = $this->repository->latest();
         $chart = $this->chartData();
-        $date = Seo::todayHuman();
-        $shortDate = Seo::todayShort();
+        $date = Seo::priceDateHuman($latest);
+        $shortDate = Seo::priceDateShort($latest);
         $trend = $this->trend($latest);
 
         $title = $latest
@@ -79,7 +80,7 @@ class PageController
         }
         $t = Lang::strings($lang);
         $latest = $this->repository->latest();
-        $shortDate = Seo::todayShort();
+        $shortDate = Seo::priceDateShort($latest);
         $path = Lang::path($lang);
         $n = static fn ($v): string => number_format((float) $v, 2);
 
@@ -118,8 +119,8 @@ class PageController
     public function todayBreakdown(Request $request): void
     {
         $latest = $this->repository->latest();
-        $date = Seo::todayHuman();
-        $shortDate = Seo::todayShort();
+        $date = Seo::priceDateHuman($latest);
+        $shortDate = Seo::priceDateShort($latest);
         $trend = $this->trend($latest);
 
         $title = "Gold Price Today in Sri Lanka - Step by Step ({$shortDate})";
@@ -172,8 +173,8 @@ class PageController
     private function purity(Request $request, string $karat, int $k): void
     {
         $latest = $this->repository->latest();
-        $date = Seo::todayHuman();
-        $shortDate = Seo::todayShort();
+        $date = Seo::priceDateHuman($latest);
+        $shortDate = Seo::priceDateShort($latest);
 
         $title = "{$k}K Gold Price Today in Sri Lanka ({$shortDate}) | Live Rate";
         $description = $latest
@@ -185,12 +186,37 @@ class PageController
             )
             : "Live {$k}K gold price in Sri Lanka per gram, per 8g pawn and per troy ounce.";
 
+        $info = Content::karatInfo($k);
+        $changes = [];
+        if ($latest) {
+            $asOf = date('Y-m-d', strtotime($latest['created_at']));
+            foreach ([7 => '7 days', 30 => '30 days'] as $days => $label) {
+                $base = $this->repository->historyOnOrBefore(date('Y-m-d', strtotime("{$asOf} -{$days} days")));
+                if ($c = Content::changeSince($latest, $base, $k)) {
+                    $changes[$label] = $c;
+                }
+            }
+            // Fill the live-price FAQ answers so the FAQ is a quotable, dated direct answer.
+            $asOfText = date('j F Y, g:i A', strtotime($latest['created_at']));
+            foreach ($info['faq'] as &$item) {
+                if ($item['a'] !== '') {
+                    continue;
+                }
+                $item['a'] = str_contains($item['q'], '8 grams')
+                    ? sprintf('The %dK gold price in Sri Lanka for 8 grams (one pound / paun) is LKR %s, as of %s. This is the market value of the gold, before any jeweller\'s making charges or taxes.', $k, number_format((float) $latest["price_{$karat}_8g"], 2), $asOfText)
+                    : sprintf('The %dK (%s) gold price in Sri Lanka is LKR %s per gram and LKR %s per 8-gram pound, as of %s. It is calculated from the international gold spot price and the USD/LKR exchange rate and verified against a second source.', $k, $info['name'], number_format((float) $latest["price_{$karat}_gram"], 2), number_format((float) $latest["price_{$karat}_8g"], 2), $asOfText);
+            }
+            unset($item);
+        }
+        $info['faq'] = array_values(array_filter($info['faq'], static fn (array $f): bool => $f['a'] !== ''));
+
         $jsonLd = [
             Seo::webPageSchema("/gold-price-{$karat}-sri-lanka", $title, Seo::iso8601($latest['created_at'] ?? null), $description),
             Seo::breadcrumbSchema([
                 ['name' => 'Home', 'url' => '/'],
                 ['name' => "{$k}K Gold Price", 'url' => "/gold-price-{$karat}-sri-lanka"],
             ]),
+            Seo::faqSchema($info['faq']),
         ];
         if ($latest) {
             $specs = Seo::priceSpecifications($latest, $k);
@@ -214,14 +240,17 @@ class PageController
             'karat' => $k,
             'latest' => $latest,
             'date' => $date,
+            'info' => $info,
+            'changes' => $changes,
+            'guides' => Blog::findMany($info['guides']),
         ]));
     }
 
     private function weight(Request $request, string $unit, string $u): void
     {
         $latest = $this->repository->latest();
-        $date = Seo::todayHuman();
-        $shortDate = Seo::todayShort();
+        $date = Seo::priceDateHuman($latest);
+        $shortDate = Seo::priceDateShort($latest);
         $isPawn = $u !== 'gram';
 
         $title = $isPawn
@@ -233,12 +262,29 @@ class PageController
                 . '& 18K gold. Verified rate, updated daily.'
             : 'Live gold price per gram in Sri Lanka today for 24K, 22K, 21K and 18K gold. Verified rate, updated daily.';
 
+        $faq = [];
+        if ($latest) {
+            $n = static fn ($v): string => number_format((float) $v, 2);
+            $asOfText = date('j F Y, g:i A', strtotime($latest['created_at']));
+            $faq[] = $isPawn
+                ? ['q' => 'What is the gold pound (8 gram) price in Sri Lanka today?', 'a' => "One pound (8 grams) of 22K gold is worth LKR {$n($latest['price_22k_8g'])} and one pound of 24K gold is worth LKR {$n($latest['price_24k_8g'])}, as of {$asOfText}. These are market values before any jeweller's making charges."]
+                : ['q' => 'What is the 1 gram gold price in Sri Lanka today?', 'a' => "1 gram of 24K gold is LKR {$n($latest['price_24k_gram'])} and 1 gram of 22K gold is LKR {$n($latest['price_22k_gram'])}, as of {$asOfText}."];
+        }
+        if ($isPawn) {
+            $faq[] = ['q' => 'Why is a gold pound 8 grams in Sri Lanka?', 'a' => 'The unit comes from the British gold sovereign (about 7.99 g of 22K gold), which circulated in Ceylon. Sri Lankans rounded it to a clean 8 grams and kept the name "pound" (paun); "pawn" and "sovereign" are used for the same 8-gram unit.'];
+            $faq[] = ['q' => 'How much will a bank give when I pawn one pound of gold?', 'a' => 'Lenders advance a portion of the market value of the net gold weight (after stones and fillings are deducted), not the full value or the price you paid. The rate and interest differ by lender, so compare offers against the per-pound value on this page.'];
+        } else {
+            $faq[] = ['q' => 'How do I work out the price of a gold item from the gram price?', 'a' => 'Multiply the net gold weight in grams (excluding stones) by the per-gram price for its karat. The difference between that figure and the shop price is the making charge, taxes and margin.'];
+            $faq[] = ['q' => 'How many grams is a gold pound?', 'a' => 'One Sri Lankan gold pound (paun) is 8 grams, so the pound price is the gram price multiplied by 8.'];
+        }
+
         $jsonLd = [
             Seo::webPageSchema("/gold-price-{$unit}-sri-lanka", $title, Seo::iso8601($latest['created_at'] ?? null), $description),
             Seo::breadcrumbSchema([
                 ['name' => 'Home', 'url' => '/'],
                 ['name' => $isPawn ? 'Gold Price Per 8g (Pawn/Pound)' : 'Gold Price Per Gram', 'url' => "/gold-price-{$unit}-sri-lanka"],
             ]),
+            Seo::faqSchema($faq),
         ];
         if ($latest) {
             $jsonLd[] = Seo::speakableSchema("/gold-price-{$unit}-sri-lanka");
@@ -253,6 +299,10 @@ class PageController
             'unit' => $u,
             'latest' => $latest,
             'date' => $date,
+            'faq' => $faq,
+            'guides' => Blog::findMany($isPawn
+                ? ['gold-pound-price-sri-lanka-8-gram-guide', 'gold-pawning-sri-lanka-guide', 'gold-price-today-colombo']
+                : ['1-gram-gold-price-sri-lanka', 'gold-biscuits-bars-coins-sri-lanka-investment', 'how-gold-price-in-sri-lanka-is-calculated']),
         ]));
     }
 
@@ -332,8 +382,18 @@ class PageController
                     ['name' => 'Home', 'url' => '/'],
                     ['name' => 'About', 'url' => '/about'],
                 ]),
+                [
+                    '@type' => 'AboutPage',
+                    '@id' => Seo::siteUrl('/about') . '#webpage',
+                    'url' => Seo::siteUrl('/about'),
+                    'name' => 'About Gold Price Today Sri Lanka',
+                    'isPartOf' => ['@id' => Seo::siteUrl('/#website')],
+                    'about' => ['@id' => Seo::siteUrl('/#organization')],
+                ],
+                Seo::organizationSchema(),
             ],
             'lastUpdated' => Seo::staticLastmodHuman(),
+            'contact' => Seo::contactInfo(),
         ]));
     }
 
@@ -354,7 +414,7 @@ class PageController
 
         Response::html(View::layout('contact', [
             'title' => 'Advertise & Contact - Gold Price Today Sri Lanka',
-            'description' => 'Advertise to gold buyers, jewellers and investors across Sri Lanka. Banner, sponsorship and widget packages - or contact us about prices, the API and the widget.',
+            'description' => 'Advertise to gold buyers and jewellers across Sri Lanka, or contact us about gold prices, the free API and the widget.',
             'canonical' => '/contact',
             'jsonLd' => [
                 Seo::breadcrumbSchema([
@@ -413,7 +473,7 @@ class PageController
                     ['name' => 'Privacy Policy', 'url' => '/privacy'],
                 ]),
             ],
-            'adminEmail' => Env::get('ADMIN_EMAIL', 'contact@example.lk'),
+            'adminEmail' => Env::get('ADMIN_EMAIL', 'info@goldpricetoday.lk'),
             'lastUpdated' => Seo::staticLastmodHuman(),
         ]));
     }

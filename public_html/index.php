@@ -10,6 +10,7 @@ require $appDir . '/bootstrap.php';
 
 use App\Controllers\AdminController;
 use App\Controllers\ApiController;
+use App\Controllers\BlogController;
 use App\Controllers\FeedController;
 use App\Controllers\HistoryController;
 use App\Controllers\PageController;
@@ -45,8 +46,14 @@ header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 if (strncmp($reqPath, '/admin', 6) !== 0 && strncmp($reqPath, '/cron', 5) !== 0) {
     header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+    // LiteSpeed page cache (enabled by CacheLookup in .htaccess): serve public GETs from the
+    // server cache for the same 2 minutes browsers may, instead of running PHP on every hit.
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+        header('X-LiteSpeed-Cache-Control: public, max-age=120');
+    }
 } else {
     header('Cache-Control: no-store');
+    header('X-LiteSpeed-Cache-Control: no-cache');
 }
 
 $router = new Router();
@@ -73,6 +80,12 @@ $router->post('/contact', [new PageController(), 'contact']);
 $router->get('/advertise', fn () => Response::redirect('/contact', 301));
 $router->get('/privacy', [new PageController(), 'privacy']);
 $router->get('/terms', [new PageController(), 'terms']);
+
+// Blog / guides
+$router->get('/blog', [new BlogController(), 'index']);
+$router->get('/blog/{slug}', function (Request $r, string $slug) {
+    (new BlogController())->show($r, $slug);
+});
 
 // History
 $router->get('/gold-price-history', [new HistoryController(), 'index']);
